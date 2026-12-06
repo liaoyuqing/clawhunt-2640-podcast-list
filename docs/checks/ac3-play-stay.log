@@ -1,0 +1,20 @@
+[2640] AC3 点播放按钮仍停留在列表页、迷你播放器出现
+generated_at = 2026-12-06T06:07:02.737Z
+page = pages/podcast/index（未带 state 参数）
+action = automation_element_action tap selector=.card-play（真实点击第一个卡片的播放按钮）
+route_before = pages/podcast/index
+route_after = pages/podcast/index
+page_stack_after = 1
+playing_id = ep-01
+has_track = true
+mini_player_rect_inner = {"width":390,"height":89,"top":664,"left":0}（组件内部 .mini 的 boundingClientRect；宿主节点无布局尺寸）
+navigate_log_navigated_false = true
+console_navigated_excerpt = {"ok":true,"tool":"get_simulator_console","clientName":"dsh-4","result":"16:[\"[info]\",\"[podcast] play tap\",\"{\\\"event\\\":\\\"play_tap\\\",\\\"route\\\":\\\"pages/podcast/index\\\",\\\"trackId\\\":\\\"ep-01\\\",\\\"action\\\":\\\"play\\\",\\\"navigated\\\":false,\\\"stayOnList\\\":true}\"]\n17:[\"[info]\",\"[podcast] play tap\",\"{\\\"event\\\":\\\"play_tap\\\",\\\"route\\\":\\\"pages/podcast/index\\\",\\\"trackId\\\":\\\"ep-01\\\",\\\"action\\\":\\\"play\\\",\\\"navigated\\\":false,\\\"stayOnList\\\":true}\"]"}
+console_play_excerpt = ion may be unexpected. Consider assigning this value at the beginning of onLoad method."]
+13:["[warn]","Free data with key \"player\" of page \"pages/podcast/index\" seems not a simple value. Result of deep cloning this value in page instantiation may be unexpected. Consider assigning this value at the beginning of onLoad method."]
+14:["[info]","[podcast] page load","{\"route\":\"pages/podcast/index\",\"mode\":\"default\"}"]
+15:["[info]","[podcast] page loaded","{\"column\":\"all\",\"page\":1,\"length\":10,\"uniqueIds\":10,\"total\":25}"]
+16:["[info]","[podcast] play tap","{\"event\":\"play_tap\",\"route\":\"pages/podcast/index\",\"trackId\":\"ep-01\",\"action\":\"play\",\"navigated\":false,\"stayOnList\":true}"]
+17:["[info]","[podcast] play tap","{\"event\":\"play_tap\",\"route\":\"pages/podcast/index\",\"trackId\":\"ep-01\",\"action\":\"play\",\"navigated\":false,\"stayOnList\":true}"]
+screenshot = docs/checks/ac3-after-play-tap.png (139022 bytes)
+result = PASS

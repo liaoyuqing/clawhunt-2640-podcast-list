@@ -1,0 +1,7 @@
+{
+  "desc": "站点地图：仅允许索引播客列表与单集页面",
+  "rules": [
+    { "action": "allow", "page": "pages/podcast/index" },
+    { "action": "allow", "page": "pages/podcast/episode/index" }
+  ]
+}

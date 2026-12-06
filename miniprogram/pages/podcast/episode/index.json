@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "节目详情",
+  "navigationBarBackgroundColor": "#0E3B36",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F4F6F4",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-progress": "tdesign-miniprogram/progress/progress",
+    "mini-player": "../../../components/mini-player/index"
+  }
+}

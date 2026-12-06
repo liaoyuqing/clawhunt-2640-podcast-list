@@ -1,0 +1,88 @@
+{
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "clawhunt-2640-podcast-list",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "libVersion": "3.6.6",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "ignoreUploadUnusedFiles": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "compileHotReLoad": false,
+    "condition": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "01-default",
+          "pathName": "pages/podcast/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "02-playing",
+          "pathName": "pages/podcast/index",
+          "query": "state=playing",
+          "scene": null
+        },
+        {
+          "name": "03-empty",
+          "pathName": "pages/podcast/index",
+          "query": "state=empty",
+          "scene": null
+        },
+        {
+          "name": "04-error",
+          "pathName": "pages/podcast/index",
+          "query": "state=error",
+          "scene": null
+        },
+        {
+          "name": "05-skeleton",
+          "pathName": "pages/podcast/index",
+          "query": "state=slow",
+          "scene": null
+        },
+        {
+          "name": "06-episode",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-03",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

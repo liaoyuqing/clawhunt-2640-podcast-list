@@ -1,0 +1,25 @@
+[2640] 证据文件核验
+generated_at = 2026-12-06T06:08:50.259Z
+png_expected = 10
+logs_expected = 6
+OK   png=ac1-default.png bytes=135227 size=433x937 (模拟器真机截图)
+OK   png=ac1-playing.png bytes=139059 size=433x937 (模拟器真机截图)
+OK   png=ac1-empty.png bytes=34029 size=433x937 (模拟器真机截图)
+OK   png=ac1-error.png bytes=35390 size=433x937 (模拟器真机截图)
+OK   png=ac2-page3.png bytes=125960 size=433x937 (模拟器真机截图)
+OK   png=ac3-after-play-tap.png bytes=139022 size=433x937 (模拟器真机截图)
+OK   png=ac4-iphone-se-320x568.png bytes=63408 size=320x568
+OK   png=ac4-iphone15promax-430x932.png bytes=117563 size=430x932
+OK   png=ac4-iphone-se-320x568-playing.png bytes=64040 size=320x568
+OK   png=ac4-iphone15promax-430x932-playing.png bytes=120202 size=430x932
+simulator_device = 433x937（6 张 AC1/AC2/AC3 截图同尺寸）
+OK   log=ac-states.log bytes=5278 marker=/result = PASS/
+OK   log=ac2-pagination.log bytes=763 marker=/result = PASS/
+OK   log=ac3-play-stay.log bytes=2133 marker=/result = PASS/
+OK   log=ac4-layout.log bytes=1000 marker=/overall = PASS/
+OK   log=typecheck.log bytes=136 marker=/exit_code = 0/
+OK   log=test.log bytes=4448 marker=/exit_code = 0/
+tests_passed = 37
+
+result = PASS
+failed = 0

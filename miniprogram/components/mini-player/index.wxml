@@ -1,0 +1,25 @@
+<view class="mini" wx:if="{{track}}" id="mini-player">
+  <view class="mini-inner">
+    <image class="mini-cover" src="{{track.cover}}" mode="aspectFill"></image>
+    <view class="mini-main">
+      <text class="mini-title">{{track.title}}</text>
+      <view class="mini-meta">
+        <view class="mini-wave" wx:if="{{playing}}">
+          <view class="mb b1"></view>
+          <view class="mb b2"></view>
+          <view class="mb b3"></view>
+        </view>
+        <text class="mini-state">{{stateText}}</text>
+        <text class="mini-time">{{positionText}} / {{durationText}}</text>
+      </view>
+    </view>
+    <view class="mini-btn" id="mini-toggle" bindtap="onToggle">
+      <view class="mini-play" wx:if="{{!playing}}"></view>
+      <view class="mini-pause" wx:else>
+        <view class="mini-bar"></view>
+        <view class="mini-bar"></view>
+      </view>
+    </view>
+  </view>
+  <view class="mini-safe"></view>
+</view>

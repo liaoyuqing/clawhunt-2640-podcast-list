@@ -1,0 +1,105 @@
+<view class="page {{hasTrack ? 'has-player' : ''}}">
+  <view class="hero" id="page-head">
+    <view class="hero-row">
+      <view class="hero-copy">
+        <text class="hero-kicker">创始人对谈 · 会员专享</text>
+        <text class="hero-title">创始人播客</text>
+      </view>
+      <view class="subscribe">
+        <t-button size="small" theme="primary" custom-style="min-width:132rpx;height:56rpx;border-radius:28rpx;background:#F4F6F4;color:#0E3B36;border-color:#F4F6F4;font-size:26rpx" bind:tap="onSubscribeTap">订阅</t-button>
+      </view>
+    </view>
+    <view class="tabs" id="column-tabs">
+      <view
+        class="tab {{activeColumnId === item.id ? 'is-active' : ''}}"
+        wx:for="{{columns}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onColumnTap"
+      >
+        <text class="tab-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body" id="page-body">
+    <view class="skeleton" wx:if="{{loadState === 'skeleton'}}">
+      <view class="sk-card" wx:for="{{skeletonRows}}" wx:key="*this">
+        <view class="sk-cover"></view>
+        <view class="sk-lines">
+          <t-skeleton theme="text" row-col="{{[1,1,1]}}"></t-skeleton>
+        </view>
+      </view>
+    </view>
+
+    <view class="state" wx:elif="{{loadState === 'error'}}">
+      <view class="state-mark">!</view>
+      <text class="state-title">节目加载失败</text>
+      <text class="state-hint">{{errorMessage}}</text>
+      <view class="state-actions">
+        <t-button theme="primary" size="medium" bind:tap="onRetryTap">重新加载</t-button>
+      </view>
+    </view>
+
+    <view class="state" wx:elif="{{loadState === 'empty'}}">
+      <t-empty description="新节目准备中"></t-empty>
+      <text class="state-hint">新一期上线后会出现在这里，先订阅栏目不错过更新。</text>
+      <view class="state-actions">
+        <t-button theme="primary" variant="outline" size="medium" bind:tap="onRefreshTap">刷新看看</t-button>
+      </view>
+    </view>
+
+    <view class="list" wx:else id="episode-list">
+      <view class="card" wx:for="{{views}}" wx:key="id" data-id="{{item.id}}" bindtap="onCardTap">
+        <image class="card-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="card-main">
+          <view class="card-title">{{item.title}}</view>
+          <view class="card-meta">
+            <text class="card-guest">{{item.guestText}}</text>
+            <text class="card-sep">/</text>
+            <text class="card-duration">{{item.durationText}}</text>
+          </view>
+          <view class="card-foot">
+            <t-tag wx:if="{{item.isSponsored}}" theme="warning" variant="light" size="small">{{item.sponsoredText}}</t-tag>
+            <text class="card-date">{{item.dateText}}</text>
+          </view>
+          <view class="card-progress" wx:if="{{item.listenState === 'partial'}}">
+            <t-progress percentage="{{item.progressPercent}}" theme="line" color="#B98B2E" track-color="#E6E2D6" stroke-width="6"></t-progress>
+          </view>
+          <view class="card-progress" wx:elif="{{item.listenState === 'done'}}">
+            <t-tag theme="success" variant="light" size="small">{{item.listenedText}}</t-tag>
+          </view>
+        </view>
+        <view class="card-play {{playingId === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" catchtap="onPlayTap">
+          <view class="icon-play" wx:if="{{!(playingId === item.id && isPlaying)}}"></view>
+          <view class="icon-pause" wx:else>
+            <view class="icon-bar"></view>
+            <view class="icon-bar"></view>
+          </view>
+          <view class="wave" wx:if="{{playingId === item.id && isPlaying}}">
+            <view class="wave-bar w1"></view>
+            <view class="wave-bar w2"></view>
+            <view class="wave-bar w3"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="footer" wx:if="{{loadingMore}}">
+        <t-loading theme="dots" size="28rpx"></t-loading>
+        <text class="footer-text">正在加载</text>
+      </view>
+      <view class="footer" wx:elif="{{loadMoreError}}">
+        <text class="footer-text">{{loadMoreError}}</text>
+        <text class="footer-link" bindtap="onRetryMoreTap">重试</text>
+      </view>
+      <view class="footer" wx:elif="{{!hasMore}}">
+        <text class="footer-text">共 {{total}} 期，已经到底了</text>
+      </view>
+      <view class="footer" wx:else>
+        <text class="footer-text">上拉加载更多</text>
+      </view>
+    </view>
+  </view>
+
+  <mini-player wx:if="{{hasTrack}}" id="mini-player"></mini-player>
+</view>

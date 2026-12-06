@@ -1,0 +1,4 @@
+$ node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json
+started_at = 2026-12-06T06:08:00.803Z
+duration_ms = 2099
+exit_code = 0

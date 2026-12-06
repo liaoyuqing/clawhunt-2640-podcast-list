@@ -1,0 +1,14 @@
+[2640] AC2 触底加载 3 页共 25 条且无重复（开发者工具实测）
+generated_at = 2026-12-06T06:07:48.819Z
+page = pages/podcast/index
+action = automation_viewport_action pageScrollTo 0 -> 99999，触发 onReachBottom（第 0 轮为未滚动首屏）
+round=0 length=10 unique=10 total=25 hasMore=true loadState=ready
+round=1 length=20 unique=20 total=25 hasMore=true loadState=ready
+round=2 length=25 unique=25 total=25 hasMore=false loadState=ready
+round=3 length=25 unique=25 total=25 hasMore=false loadState=ready
+final_length = 25
+final_unique_ids = 25
+has_more = false
+screenshot = docs/checks/ac2-page3.png (125960 bytes)
+note = 同一断言在单元测试 tests/podcast-page.spec.ts 中另有覆盖（断言 id 集合与 length）
+result = PASS

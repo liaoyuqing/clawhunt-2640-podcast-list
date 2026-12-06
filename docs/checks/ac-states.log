@@ -1,0 +1,54 @@
+[2640] 播客列表页 · 验收状态台账
+generated_at = 2026-12-06T06:08:11.344Z
+node = v26.13.1
+checks.total = 42
+checks.failed = 0
+AC1.rows = 11
+AC2.rows = 6
+AC3.rows = 3
+DATA.rows = 6
+AC4.rows = 16
+[AC1] check=default.loadState | expected=ready | actual=ready | pass=true | evidence=docs/checks/ac1-default.png
+[AC1] check=default.cards | expected=10 | actual=10 | pass=true | evidence=docs/checks/ac1-default.png
+[AC1] check=default.hasMore | expected=true | actual=true | pass=true | evidence=docs/checks/ac1-default.png
+[AC1] check=playing.playingId | expected=ep-01 | actual=ep-01 | pass=true | evidence=docs/checks/ac1-playing.png
+[AC1] check=playing.isPlaying | expected=true | actual=true | pass=true | evidence=docs/checks/ac1-playing.png
+[AC1] check=playing.hasTrack | expected=true | actual=true | pass=true | evidence=docs/checks/ac1-playing.png
+[AC1] check=empty.loadState | expected=empty | actual=empty | pass=true | evidence=docs/checks/ac1-empty.png
+[AC1] check=empty.text | expected=新节目准备中 | actual=新节目准备中 | pass=true | evidence=docs/checks/ac1-empty.png
+[AC1] check=empty.cards | expected=0 | actual=0 | pass=true | evidence=docs/checks/ac1-empty.png
+[AC1] check=error.loadState | expected=error | actual=error | pass=true | evidence=docs/checks/ac1-error.png
+[AC1] check=error.message | expected=加载失败，请检查网络后重试 | actual=加载失败，请检查网络后重试 | pass=true | evidence=docs/checks/ac1-error.png
+[AC2] check=page1.length | expected=10 | actual=10 | pass=true | evidence=docs/checks/ac2-pagination.log
+[AC2] check=page2.length | expected=20 | actual=20 | pass=true | evidence=docs/checks/ac2-pagination.log
+[AC2] check=page3.length | expected=25 | actual=25 | pass=true | evidence=docs/checks/ac2-pagination.log
+[AC2] check=uniqueIds | expected=25 | actual=25 | pass=true | evidence=docs/checks/ac2-pagination.log
+[AC2] check=hasMore | expected=false | actual=false | pass=true | evidence=docs/checks/ac2-pagination.log
+[AC2] check=duplicateMerge.added | expected=0 | actual=0 | pass=true | evidence=docs/checks/ac2-pagination.log
+[AC3] check=playTap.kind | expected=play | actual=play | pass=true | evidence=docs/checks/ac3-play-stay.log
+[AC3] check=playTap.navigate | expected=false | actual=false | pass=true | evidence=docs/checks/ac3-play-stay.log
+[AC3] check=cardTap.url | expected=/pages/podcast/episode/index?id=ep-05 | actual=/pages/podcast/episode/index?id=ep-05 | pass=true | evidence=docs/checks/ac3-play-stay.log
+[DATA] check=episodes.total | expected=25 | actual=25 | pass=true | evidence=miniprogram/services/mock/podcast-data.ts
+[DATA] check=columns.interview | expected=19 | actual=19 | pass=true | evidence=tests/mock-api.spec.ts
+[DATA] check=columns.live | expected=6 | actual=6 | pass=true | evidence=tests/mock-api.spec.ts
+[DATA] check=sponsored | expected=5 | actual=5 | pass=true | evidence=tests/mock-api.spec.ts
+[DATA] check=partial | expected=4 | actual=4 | pass=true | evidence=tests/mock-api.spec.ts
+[DATA] check=done | expected=3 | actual=3 | pass=true | evidence=tests/mock-api.spec.ts
+[AC4] check=se-default.viewport | expected=320x568 | actual=320x568 | pass=true | evidence=docs/checks/ac4-iphone-se-320x568.png
+[AC4] check=se-default.scrollWidth | expected=<= 320 | actual=320 | pass=true | evidence=docs/checks/ac4-iphone-se-320x568.png
+[AC4] check=se-default.cardRightMax | expected=<= 320 | actual=309.77 | pass=true | evidence=docs/checks/ac4-iphone-se-320x568.png
+[AC4] check=se-default.pass | expected=true | actual=true | pass=true | evidence=docs/checks/ac4-iphone-se-320x568.png
+[AC4] check=se-playing.viewport | expected=320x568 | actual=320x568 | pass=true | evidence=docs/checks/ac4-iphone-se-320x568-playing.png
+[AC4] check=se-playing.scrollWidth | expected=<= 320 | actual=320 | pass=true | evidence=docs/checks/ac4-iphone-se-320x568-playing.png
+[AC4] check=se-playing.cardRightMax | expected=<= 320 | actual=309.77 | pass=true | evidence=docs/checks/ac4-iphone-se-320x568-playing.png
+[AC4] check=se-playing.pass | expected=true | actual=true | pass=true | evidence=docs/checks/ac4-iphone-se-320x568-playing.png
+[AC4] check=promax-default.viewport | expected=430x932 | actual=430x932 | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932.png
+[AC4] check=promax-default.scrollWidth | expected=<= 430 | actual=430 | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932.png
+[AC4] check=promax-default.cardRightMax | expected=<= 430 | actual=416.25 | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932.png
+[AC4] check=promax-default.pass | expected=true | actual=true | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932.png
+[AC4] check=promax-playing.viewport | expected=430x932 | actual=430x932 | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932-playing.png
+[AC4] check=promax-playing.scrollWidth | expected=<= 430 | actual=430 | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932-playing.png
+[AC4] check=promax-playing.cardRightMax | expected=<= 430 | actual=416.25 | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932-playing.png
+[AC4] check=promax-playing.pass | expected=true | actual=true | pass=true | evidence=docs/checks/ac4-iphone15promax-430x932-playing.png
+
+result = PASS

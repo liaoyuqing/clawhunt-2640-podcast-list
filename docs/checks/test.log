@@ -1,0 +1,50 @@
+$ node node_modules/vitest/vitest.mjs run --reporter=verbose
+started_at = 2026-12-06T06:08:02.905Z
+duration_ms = 7819
+exit_code = 0
+
+ RUN  v3.2.7 E:/AI接单/Clawhunt/delivery/work/2640/repo
+
+ ✓ tests/listen.spec.ts > resolveListenState > 未听、部分收听、已听完三态 2ms
+ ✓ tests/listen.spec.ts > resolveListenState > 进度超过时长按已听完处理，时长非法时不崩 0ms
+ ✓ tests/listen.spec.ts > resolveProgressPercent > 部分收听给出 1..99 的整数百分比 0ms
+ ✓ tests/listen.spec.ts > resolveProgressPercent > 极小进度至少 1%，接近听完封顶 99% 0ms
+ ✓ tests/listen.spec.ts > resolveProgressPercent > 未听与已听完不显示进度条 0ms
+ ✓ tests/format.spec.ts > formatDuration > 按 mm:ss 输出并补零 3ms
+ ✓ tests/format.spec.ts > formatDuration > 分钟不封顶，超过一小时仍按 60:00 起算 0ms
+ ✓ tests/format.spec.ts > formatDuration > 秒向下取整，负数与非法值归零 0ms
+ ✓ tests/format.spec.ts > formatPublishDate > 保留 YYYY-MM-DD，带时间的串截断到日期 0ms
+ ✓ tests/format.spec.ts > formatPublishDate > 无法识别时返回空串，由模板兜底 0ms
+ ✓ tests/format.spec.ts > formatGuest > 拼出「嘉宾 · 名字」并处理空值 1ms
+ ✓ tests/player.spec.ts > 全局播放器服务 > 初始没有节目，订阅时立刻收到一次快照 5ms
+ ✓ tests/player.spec.ts > 全局播放器服务 > play 写入曲目并进入播放态，列表页无需跳转 1ms
+ ✓ tests/player.spec.ts > 全局播放器服务 > toggle 在同一条节目上暂停/继续，不会清空曲目 1ms
+ ✓ tests/player.spec.ts > 全局播放器服务 > 播放中打开另一条节目会重置进度并替换曲目 0ms
+ ✓ tests/player.spec.ts > 全局播放器服务 > seek 夹在 0..时长之间，stop 清空 0ms
+ ✓ tests/player.spec.ts > 全局播放器服务 > 取消订阅后不再收到通知 0ms
+ ✓ tests/navigation.spec.ts > AC3 播放按钮不跳转 > 没有正在播放的节目时，播放按钮语义是 play 且 navigate=false 5ms
+ ✓ tests/navigation.spec.ts > AC3 播放按钮不跳转 > 同一条节目再次点播放是切换，不是重新开始、也不是跳转 0ms
+ ✓ tests/navigation.spec.ts > AC3 播放按钮不跳转 > 换一条节目播放，语义回到 play 0ms
+ ✓ tests/navigation.spec.ts > AC3 播放按钮不跳转 > 卡片其余区域才是跳转，URL 指向节目页并带 id 0ms
+ ✓ tests/navigation.spec.ts > findEpisode > 按 id 命中，找不到返回 undefined 1ms
+ ✓ tests/mock-api.spec.ts > mock 数据集 > 25 条虚构节目，id 唯一，字段齐全 11ms
+ ✓ tests/mock-api.spec.ts > mock 数据集 > 合作内容 5 条、部分收听 4 条、听完 3 条 1ms
+ ✓ tests/mock-api.spec.ts > 分页与栏目 > 全部栏目按 10/10/5 分三页，hasMore 正确 4ms
+ ✓ tests/mock-api.spec.ts > 分页与栏目 > 越界页返回空数组且 hasMore=false，不抛错 1ms
+ ✓ tests/mock-api.spec.ts > 分页与栏目 > 对谈 19 条、现场版 6 条，全部 = 两者之和 0ms
+ ✓ tests/mock-api.spec.ts > 分页与栏目 > error 模式请求失败、empty 模式返回 0 条 9ms
+ ✓ tests/mock-api.spec.ts > 分页与栏目 > 栏目接口返回 全部 / 对谈 / 现场版 三个标签 0ms
+ ✓ tests/podcast-page.spec.ts > AC2 触底加载 3 页共 25 条 > 三页依次是 10 / 10 / 5 条 48ms
+ ✓ tests/podcast-page.spec.ts > AC2 触底加载 3 页共 25 条 > 加载完 3 页后 length=25 且 id 集合大小=25（无重复） 46ms
+ ✓ tests/podcast-page.spec.ts > AC2 触底加载 3 页共 25 条 > 重复请求同一页不会产生重复卡片 16ms
+ ✓ tests/podcast-page.spec.ts > AC2 触底加载 3 页共 25 条 > 空状态：首屏 0 条进入 empty 并保留空态文案入口 13ms
+ ✓ tests/podcast-page.spec.ts > AC2 触底加载 3 页共 25 条 > 失败态：首屏失败进入 error，重试成功后回到 ready 15ms
+ ✓ tests/podcast-page.spec.ts > AC2 触底加载 3 页共 25 条 > 追加失败保留已加载卡片，只在底部提示重试 16ms
+ ✓ tests/podcast-page.spec.ts > 栏目切换 > 三个栏目条数相加等于 25，切栏目清空旧列表回到骨架屏 46ms
+ ✓ tests/podcast-page.spec.ts > 栏目切换 > 栏目内分页只返回本栏目节目 31ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  14:08:04
+   Duration  5.62s (transform 596ms, setup 0ms, collect 981ms, tests 294ms, environment 2ms, prepare 1.37s)
+

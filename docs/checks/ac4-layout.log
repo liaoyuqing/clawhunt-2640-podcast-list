@@ -1,0 +1,11 @@
+[2640] 播客列表页 · iPhone SE / iPhone 15 Pro Max 溢出量测
+generated_at = 2026-12-06T06:08:24.317Z
+renderer = Chromium (ms-playwright) + 真实 WXML/WXSS（750rpx 视口换算）
+criteria = scrollWidth <= clientWidth 且 所有元素右边界 <= 视口宽度
+
+[AC4] size=iPhone SE viewport=320x568 scenario=default | scrollWidth=320 clientWidth=320 | card_right_max=309.77 play_right_max=301.23 | mini_right=n/a | cards=10 | pass=true
+[AC4] size=iPhone SE viewport=320x568 scenario=playing | scrollWidth=320 clientWidth=320 | card_right_max=309.77 play_right_max=301.23 | mini_right=320 | cards=10 | pass=true
+[AC4] size=iPhone 15 Pro Max viewport=430x932 scenario=default | scrollWidth=430 clientWidth=430 | card_right_max=416.25 play_right_max=404.8 | mini_right=n/a | cards=10 | pass=true
+[AC4] size=iPhone 15 Pro Max viewport=430x932 scenario=playing | scrollWidth=430 clientWidth=430 | card_right_max=416.25 play_right_max=404.8 | mini_right=430 | cards=10 | pass=true
+
+overall = PASS

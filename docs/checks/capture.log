@@ -1,0 +1,30 @@
+project_import ok=true {"ok":true,"tool":"project_import","clientName":"dsh-4","result":{"success":true,"alreadyImported":true,"projectPath":"E:\\AI接单\\Clawhunt\\delivery\\work\\2640\\repo","projectName":"clawhunt-2640-podc
+open_project_window ok=true {"ok":true,"tool":"open_project_window","clientName":"dsh-4","result":{"success":true,"type":"reuse","winId":"s1"}}
+open_page query="state=default" ok=true
+SHOT_OK   ac1-default bytes=135227 size=433x937 attempt=1 note=默认列表：栏目切换 + 订阅占位 + 节目卡
+open_page query="state=playing" ok=true
+SHOT_OK   ac1-playing bytes=139059 size=433x937 attempt=1 note=播放中：卡片暂停图标 + 动效 + 迷你播放器
+open_page query="state=empty" ok=true
+SHOT_OK   ac1-empty bytes=34029 size=433x937 attempt=1 note=空状态：新节目准备中
+open_page query="state=error" ok=true
+SHOT_OK   ac1-error bytes=35390 size=433x937 attempt=1 note=加载失败：重新加载按钮
+open_page query="state=default" ok=true
+AC3 before {"ok":true,"value":{"route":"pages/podcast/index","stack":1,"length":10,"unique":10,"loadState":"ready","hasMore":true,"total":25,"playingId":"","isPlaying":false,"hasTrack":false,"miniRect":null,"miniComponent":false}}
+AC3 tap ok=true {"ok":true,"tool":"automation_element_action","clientName":"dsh-4","result":{"success":true}}
+AC3 after {"ok":true,"value":{"route":"pages/podcast/index","stack":1,"length":10,"unique":10,"loadState":"ready","hasMore":true,"total":25,"playingId":"ep-01","isPlaying":true,"hasTrack":true,"miniRect":{"width":390,"height":89,"top":664,"left":0},"miniComponent":true}}
+AC3 mini_player host note 组件宿主节点无布局尺寸，尺寸以内部 .mini 的 boundingClientRect 为准
+SHOT_OK   ac3-after-play-tap bytes=139022 size=433x937 attempt=1 note=点击首卡播放按钮后仍在列表页，底部出现迷你播放器
+AC3 result=PASS route_after=pages/podcast/index stack=1 playingId=ep-01
+open_page query="state=default" ok=true
+AC2 initial length=10 unique=10 hasMore=true
+AC2 scroll round=1 ok=true
+AC2 round=1 length=20 unique=20 hasMore=true total=25
+AC2 scroll round=2 ok=true
+AC2 round=2 length=25 unique=25 hasMore=false total=25
+AC2 scroll round=3 ok=true
+AC2 round=3 length=25 unique=25 hasMore=false total=25
+SHOT_OK   ac2-page3 bytes=125960 size=433x937 attempt=1 note=触底加载三页后列表底部：共 25 期
+AC2 result=PASS lengths=[10,20,25,25]
+console errors {"ok":true,"tool":"get_simulator_console","clientName":"dsh-4","result":""}
+
+states=4 shot_ok=4 fail=0

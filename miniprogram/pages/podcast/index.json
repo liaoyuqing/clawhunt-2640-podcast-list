@@ -1,0 +1,18 @@
+{
+  "navigationBarTitleText": "创始人播客",
+  "navigationBarBackgroundColor": "#0E3B36",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F4F6F4",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 80,
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-progress": "tdesign-miniprogram/progress/progress",
+    "t-skeleton": "tdesign-miniprogram/skeleton/skeleton",
+    "t-empty": "tdesign-miniprogram/empty/empty",
+    "t-loading": "tdesign-miniprogram/loading/loading",
+    "mini-player": "../../components/mini-player/index"
+  }
+}

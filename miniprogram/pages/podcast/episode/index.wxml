@@ -1,0 +1,41 @@
+<view class="page {{hasTrack ? 'has-player' : ''}}">
+  <view class="notfound" wx:if="{{!found}}">
+    <text class="notfound-title">{{emptyText}}</text>
+    <t-button theme="primary" size="medium" bind:tap="onBackToList">返回播客列表</t-button>
+  </view>
+  <view class="detail" wx:else>
+    <image class="cover" src="{{view.cover}}" mode="aspectFill"></image>
+    <view class="head">
+      <view class="tags">
+        <t-tag wx:if="{{view.isSponsored}}" theme="warning" variant="light" size="small">{{view.sponsoredText}}</t-tag>
+        <t-tag theme="success" variant="light" size="small" wx:if="{{view.listenState === 'done'}}">{{view.listenedText}}</t-tag>
+      </view>
+      <text class="title">{{view.title}}</text>
+      <view class="meta">
+        <text class="meta-item">{{view.guestText}}</text>
+        <text class="meta-item">{{view.dateText}}</text>
+        <text class="meta-item">{{view.durationText}}</text>
+      </view>
+    </view>
+    <view class="progress-row" wx:if="{{view.listenState === 'partial'}}">
+      <t-progress percentage="{{view.progressPercent}}" theme="line" color="#B98B2E" track-color="#E6E2D6" stroke-width="6"></t-progress>
+      <text class="progress-hint">已听 {{view.progressPercent}}%</text>
+    </view>
+    <view class="section">
+      <text class="section-title">本期内容</text>
+      <view class="bullet" wx:for="{{highlights}}" wx:key="*this">
+        <view class="bullet-dot"></view>
+        <text class="bullet-text">{{item}}</text>
+      </view>
+    </view>
+    <view class="section">
+      <text class="section-title">订阅说明</text>
+      <text class="section-text">订阅按钮由订阅组件工单提供，本单只在其位放置占位入口；上线后按栏目订阅。</text>
+    </view>
+    <view class="actions">
+      <t-button theme="primary" size="medium" bind:tap="onPlayTap">{{playing ? "暂停" : "播放本期"}}</t-button>
+      <t-button theme="default" variant="outline" size="medium" bind:tap="onBackToList">返回列表</t-button>
+    </view>
+  </view>
+  <mini-player wx:if="{{hasTrack}}"></mini-player>
+</view>

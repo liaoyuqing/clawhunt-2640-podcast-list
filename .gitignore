@@ -1,0 +1,4 @@
+node_modules/
+miniprogram/miniprogram_npm/
+*.log.tmp
+clean/

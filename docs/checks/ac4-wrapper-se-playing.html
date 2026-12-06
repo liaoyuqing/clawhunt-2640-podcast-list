@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>2640 320x568 wrapper</title>
+<style>
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+iframe { display: block; width: 320px; height: 568px; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="stage" src="ac4-render-se-playing.html"></iframe>
+<pre id="metrics" style="display:none"></pre>
+<script>
+window.addEventListener("message", function (event) {
+  var pre = document.getElementById("metrics");
+  if (pre && typeof event.data === "string" && event.data.charAt(0) === "{") { pre.textContent = event.data; }
+});
+</script>
+</body>
+</html>
