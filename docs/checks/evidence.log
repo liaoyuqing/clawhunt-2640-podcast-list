@@ -1,5 +1,5 @@
 [2640] 证据文件核验
-generated_at = 2026-12-06T06:08:50.259Z
+generated_at = 2026-12-06T06:17:55.491Z
 png_expected = 10
 logs_expected = 6
 OK   png=ac1-default.png bytes=135227 size=433x937 (模拟器真机截图)
@@ -18,7 +18,7 @@ OK   log=ac2-pagination.log bytes=763 marker=/result = PASS/
 OK   log=ac3-play-stay.log bytes=2133 marker=/result = PASS/
 OK   log=ac4-layout.log bytes=1000 marker=/overall = PASS/
 OK   log=typecheck.log bytes=136 marker=/exit_code = 0/
-OK   log=test.log bytes=4448 marker=/exit_code = 0/
+OK   log=test.log bytes=4450 marker=/exit_code = 0/
 tests_passed = 37
 
 result = PASS

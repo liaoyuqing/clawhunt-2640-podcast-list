@@ -38,7 +38,7 @@ async function main() {
     "typescript = 5.9.3",
     "vitest = 3.2.7",
     "tdesign-miniprogram = 1.18.0",
-    "wechat_devtools = 微信开发者工具（模拟器截图，441x951 左右）",
+    "wechat_devtools = 微信开发者工具（AC1/AC2/AC3 为模拟器原图，机型尺寸见 docs/checks/evidence.log 的 simulator_device 行）",
   ].join("\n");
   await writeFile(join(OUT, "env.log"), env + "\n", "utf8");
 }
