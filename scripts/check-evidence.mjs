@@ -33,7 +33,7 @@ const LOG_REQUIREMENTS = [
 ];
 
 // AC3 的唯一凭据是录屏：必须是真 mp4（ftyp/moov/mdat 齐全），时长 >= 8s，字节数 >= 50KB。
-const VIDEO_REQUIREMENTS = [["ac3-play-stay.mp4", 50000, 8]];
+const VIDEO_REQUIREMENTS = [["ac3-play-stay.mp4", 500000, 20]];
 
 function pngSize(file) {
   const buffer = readFileSync(file);

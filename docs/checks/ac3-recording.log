@@ -1,49 +1,54 @@
 [2640] AC3 录屏取证记录
-captured_at = 2026-12-07T12:55+08:00
+captured_at = 2026-12-07T14:45+08:00
 
 ## 取证环境
-tool = 微信开发者工具（项目窗口 clawhunt-2640-podcast-list）
-device = iPhone 12/13（开发者工具模拟器机型，非 Chromium 复刻）
-page = pages/podcast/index
-window_size = 608x1344（开发者工具项目窗口，真机模拟器在窗口内渲染）
+tool = 微信开发者工具（项目窗口 clawhunt-2640-podcast-list，登录态正常）
+device = iPhone 12/13（开发者工具模拟器机型，设备视口 433x937）
+page = pages/podcast/index（state=default）
+window_size = 504x1160（开发者工具项目窗口，含菜单栏与模拟器工具栏）
 
-## 录制方式（真实窗口像素，非合成）
-capture = PrintWindow(PW_RENDERFULLCONTENT=2) 逐帧抓取项目窗口
-frames = 96
-interval_ms = 125
-frames_elapsed_ms = 11931
-encode = ffmpeg -framerate 8 -i frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20
+## 录制方式（真实窗口像素，非开发者工具导出，非合成）
+capture = node scripts/wx-screen-record.mjs record --title clawhunt-2640-podcast-list --seconds 40
+          （内部 ffmpeg gdigrab 按窗口标题抓取像素，默认 25fps；黑帧自愈 attempts=1，luma=133.819 非黑帧）
+output = 488x1122（抓取窗口客户区，去两侧边框后的实际像素）
 edit = 未剪辑、未拼接、未插入任何合成图层，帧序即真实时序
+interaction = automation_element_action --action tap --selector .card-play（真实点击首卡播放键，非脚本模拟播放状态）
 
 ## 产物
 file = docs/checks/ac3-play-stay.mp4
-file_bytes = 81847
-duration = 12.00s
-video = 472x1158, h264 (High), yuv420p, 8 fps, 53 kb/s
-probe_cmd = ffmpeg -i docs/checks/ac3-play-stay.mp4
+file_bytes = 909480
+duration = 40.00s
+video = 488x1122, h264, yuv420p, 992 帧, 平均 24.8 fps
+probe_cmd = ffprobe -show_entries stream=width,height,nb_frames,duration docs/checks/ac3-play-stay.mp4
 
-## 时间轴（视频内可见）
-t=1.0s   默认态：4 张卡片播放键为三角图标，底部无迷你播放器，页面路径 pages/podcast/index
-t=1.5s   真实点击首卡播放键：automation_element_action --action tap --selector .card-play
-t=4.0s   首卡按钮变暂停图标 + 波形；底部出现迷你播放器「正在播放 00:01 / 42:18」
-t=11.0s  迷你播放器「正在播放 00:08 / 42:18」，进度条继续前进（秒数在走）
-全程     页面路径栏始终 pages/podcast/index；列表位置未变；未跳转节目页
+## 时间轴（ffmpeg 抽帧逐点核对，视频内可见）
+t=0.0s   默认列表态：5 张卡片播放键为三角图标，底部无迷你播放器，页面路径栏 pages/podcast/index
+t=8.0s   仍为默认列表态（点击前状态持续可见）
+t≈9.5s   真实点击首卡播放键
+t=10.0s  首卡按钮变暂停图标并出现波形动效；底部迷你播放器出现「正在播放 00:00 / 42:18」
+t=13.0s  迷你播放器「正在播放 00:03 / 42:18」
+t=16.0s  「正在播放 00:06 / 42:18」
+t=24.0s  「正在播放 00:14 / 42:18」
+t=32.0s  「正在播放 00:22 / 42:18」
+t=39.0s  「正在播放 00:29 / 42:18」，进度条同步前进（0→29 秒，明显变化）
+全程     页面路径栏始终 pages/podcast/index；列表滚动位置未变；未跳转节目页；迷你播放器常驻直到录制结束
 
-## 同一次操作的运行时读数（automation_evaluate 直读，写进 ac3-play-stay.log）
-route_before = pages/podcast/index
-route_after = pages/podcast/index
-page_stack_after = 1
-playing_id = ep-01
-has_track = true
-position_sec = 0（点击前）-> 6（约 6s 后）-> 13（约 13s 后），约每秒 +1
-console_excerpt = "[podcast] play tap","{...\"navigated\":false,\"stayOnList\":true}"
+## 同一次操作的运行时读数（automation_evaluate 直读）
+tap 后约 3s：playing=true, position_sec=5, playing_id=ep-01, page_stack=1, routes=[pages/podcast/index]
+tap 后约 12s：playing=true, position_sec=17, playing_id=ep-01, page_stack=1, routes=[pages/podcast/index]
+起播节目：ep-01「对话林知远：会员制空间的第二次增长曲线」，时长 42:18（2538s），嘉宾 林知远
 
 ## 秒数为什么会走
-services/player.ts 只维护 track/playing/positionSec，没有音频时钟；用户点播放键后由列表页每 1s 叠加 1s 推进 positionSec（仅用户点击路径启动，state=playing 联调自动首播不启动），迷你播放器订阅快照因此逐秒刷新。
+services/player.ts 只维护 track/playing/positionSec，没有音频时钟；用户点播放键后由列表页每 1s 叠加 1s 推进 positionSec
+（仅用户点击路径启动，state=playing 联调自动首播不启动该定时器），迷你播放器订阅快照因此逐秒刷新。
+
+## ffmpeg 抽帧核对结论
+抽取 t=0/8/9/10/11/13/16/24/32/39 共 10 帧：点击前两帧无迷你播放器且播放键为三角；t=10 起首卡变暂停图标、迷你播放器出现；
+秒数读数依次 00:00→00:01→00:03→00:06→00:14→00:22→00:29 单调递增；页面路径栏各帧均为 pages/podcast/index。结论：AC3 三个观察点全部可见。
 
 ## 自检
 check = node scripts/check-evidence.mjs
-check_row = OK video=ac3-play-stay.mp4 bytes=81847 duration=12s (h264 录屏)
+check_row = OK video=ac3-play-stay.mp4 bytes=909480 duration=40s (h264 录屏)
 result = PASS
 
 ## 合规
