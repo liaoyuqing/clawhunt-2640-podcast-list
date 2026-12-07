@@ -27,12 +27,15 @@ interface IPodcastCustom {
   state: PodcastPageState;
   unsubscribePlayer: (() => void) | null;
   autoPlayOnce: boolean;
+  progressTicker: ReturnType<typeof setInterval> | null;
   loadColumns: () => Promise<void>;
   loadFirstPage: () => Promise<void>;
   loadNextPage: () => Promise<void>;
   applyState: (next: PodcastPageState) => void;
   syncPlayer: (snapshot: PlayerSnapshot) => void;
   playEpisode: (episodeId: string) => void;
+  startProgressTicker: () => void;
+  stopProgressTicker: () => void;
   onColumnTap: (event: WechatMiniprogram.TouchEvent) => void;
   onPlayTap: (event: WechatMiniprogram.TouchEvent) => void;
   onCardTap: (event: WechatMiniprogram.TouchEvent) => void;
@@ -84,6 +87,7 @@ Page<IPodcastData, IPodcastCustom>({
   state: createPageState("all"),
   unsubscribePlayer: null,
   autoPlayOnce: false,
+  progressTicker: null,
 
   onLoad(query: Record<string, string | undefined>) {
     const requested = String(query.state || "");
@@ -107,6 +111,7 @@ Page<IPodcastData, IPodcastCustom>({
   onUnload() {
     if (this.unsubscribePlayer) this.unsubscribePlayer();
     this.unsubscribePlayer = null;
+    this.stopProgressTicker();
   },
 
   onPullDownRefresh() {
@@ -242,6 +247,7 @@ Page<IPodcastData, IPodcastCustom>({
   onPlayTap(event: WechatMiniprogram.TouchEvent) {
     const id = String(event.currentTarget.dataset.id || "");
     this.playEpisode(id);
+    if (this.player.getSnapshot().playing) this.startProgressTicker();
   },
 
   onCardTap(event: WechatMiniprogram.TouchEvent) {
@@ -272,6 +278,27 @@ Page<IPodcastData, IPodcastCustom>({
 
   onRetryMoreTap() {
     void this.loadNextPage();
+  },
+
+  /**
+   * Mock 播放器没有音频上下文，无法自己推进 positionSec；
+   * 用户点播放后由列表页每 1s 叠加 1s，迷你播放器的进度才会真实走动。
+   * 仅用户点播放时启动，联调用的 state=playing 自动首播不启动，保持既有截图语义。
+   */
+  startProgressTicker() {
+    if (this.progressTicker !== null) return;
+    this.progressTicker = setInterval(() => {
+      const snapshot = this.player.getSnapshot();
+      if (!snapshot.playing || !snapshot.track) return;
+      const next = Math.min(snapshot.track.durationSec, snapshot.positionSec + 1);
+      this.player.seek(next);
+    }, 1000);
+  },
+
+  stopProgressTicker() {
+    if (this.progressTicker === null) return;
+    clearInterval(this.progressTicker);
+    this.progressTicker = null;
   },
 
   onShareAppMessage() {

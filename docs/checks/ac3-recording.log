@@ -1,0 +1,50 @@
+[2640] AC3 录屏取证记录
+captured_at = 2026-12-07T12:55+08:00
+
+## 取证环境
+tool = 微信开发者工具（项目窗口 clawhunt-2640-podcast-list）
+device = iPhone 12/13（开发者工具模拟器机型，非 Chromium 复刻）
+page = pages/podcast/index
+window_size = 608x1344（开发者工具项目窗口，真机模拟器在窗口内渲染）
+
+## 录制方式（真实窗口像素，非合成）
+capture = PrintWindow(PW_RENDERFULLCONTENT=2) 逐帧抓取项目窗口
+frames = 96
+interval_ms = 125
+frames_elapsed_ms = 11931
+encode = ffmpeg -framerate 8 -i frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20
+edit = 未剪辑、未拼接、未插入任何合成图层，帧序即真实时序
+
+## 产物
+file = docs/checks/ac3-play-stay.mp4
+file_bytes = 81847
+duration = 12.00s
+video = 472x1158, h264 (High), yuv420p, 8 fps, 53 kb/s
+probe_cmd = ffmpeg -i docs/checks/ac3-play-stay.mp4
+
+## 时间轴（视频内可见）
+t=1.0s   默认态：4 张卡片播放键为三角图标，底部无迷你播放器，页面路径 pages/podcast/index
+t=1.5s   真实点击首卡播放键：automation_element_action --action tap --selector .card-play
+t=4.0s   首卡按钮变暂停图标 + 波形；底部出现迷你播放器「正在播放 00:01 / 42:18」
+t=11.0s  迷你播放器「正在播放 00:08 / 42:18」，进度条继续前进（秒数在走）
+全程     页面路径栏始终 pages/podcast/index；列表位置未变；未跳转节目页
+
+## 同一次操作的运行时读数（automation_evaluate 直读，写进 ac3-play-stay.log）
+route_before = pages/podcast/index
+route_after = pages/podcast/index
+page_stack_after = 1
+playing_id = ep-01
+has_track = true
+position_sec = 0（点击前）-> 6（约 6s 后）-> 13（约 13s 后），约每秒 +1
+console_excerpt = "[podcast] play tap","{...\"navigated\":false,\"stayOnList\":true}"
+
+## 秒数为什么会走
+services/player.ts 只维护 track/playing/positionSec，没有音频时钟；用户点播放键后由列表页每 1s 叠加 1s 推进 positionSec（仅用户点击路径启动，state=playing 联调自动首播不启动），迷你播放器订阅快照因此逐秒刷新。
+
+## 自检
+check = node scripts/check-evidence.mjs
+check_row = OK video=ac3-play-stay.mp4 bytes=81847 duration=12s (h264 录屏)
+result = PASS
+
+## 合规
+repo_body = 不含鉴权信息、内网地址或长哈希；路径均为仓库相对路径

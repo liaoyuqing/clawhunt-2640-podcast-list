@@ -78,6 +78,7 @@ mock 支持 `mode`：`default`（正常）、`empty`（空列表）、`error`（
 | `ac1-default.png` `ac1-playing.png` `ac1-empty.png` `ac1-error.png` | AC1 四种状态截图 |
 | `ac2-pagination.log` + `ac2-page3.png` | AC2 触底加载三页 25 条、id 无重复 |
 | `ac3-play-stay.log` + `ac3-after-play-tap.png` | AC3 点播放按钮仍在列表页且迷你播放器出现 |
+| `ac3-play-stay.mp4` + `ac3-recording.log` | AC3 录屏（12.00s / 472x1158 / 81,847 字节）：点播放后停在列表页、迷你播放器出现且秒数在走 |
 | `ac4-*-320x568*.png`、`ac4-*-430x932*.png`、`ac4-metrics.json`、`ac4-layout.log` | AC4 两尺寸无溢出量测 |
 | `typecheck.log`、`test.log`、`ac-states.log`、`evidence.log` | 类型检查、单测、台账、证据自检 |
 
@@ -91,11 +92,14 @@ node scripts/capture.mjs           # 微信开发者工具 automator：AC1 四�
 node scripts/check-evidence.mjs    # 核验 10 张 PNG + 6 份日志，PASS 才退出码 0
 ```
 
+AC3 的录屏 `docs/checks/ac3-play-stay.mp4` 由开发者工具项目窗口逐帧抓取（PrintWindow，125ms/帧，96 帧）后 ffmpeg 编码，未剪辑未拼接；取证参数、时间轴与运行时读数见 `docs/checks/ac3-recording.log`。
+
 其中 `capture.mjs` 通过微信开发者工具 CLI（`project_import` → `open_project_window` → `open_page` → `simulator_screenshot` / `automation_element_action` / `automation_viewport_action` / `get_simulator_console`）真机模拟器取证，截图尺寸随机型变化（本次为 433x937），`check-evidence.mjs` 只校验「合法 PNG + 尺寸落在真机白名单 + 六张同尺寸」，不做硬编码。
 
 ## 已知缺口
 
 - 播客音频为占位实现：`PodcastPlayer` 维护播放状态与进度，没有真正接 `wx.createInnerAudioContext` 播放网络音频（需求未提供音频地址）。
+  因此点播放后的秒数由列表页 1s 定时器模拟推进（仅用户点播放时启动），接真音频后改由音频上下文驱动，删掉该定时器即可。
 - 订阅按钮只是占位交互，没有订阅接口。
 - 节目详情页只展示节目基本信息，不是完整播放页。
 - `state` 启动参数是联调开关，接入真实接口时移除。

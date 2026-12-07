@@ -32,10 +32,35 @@ const LOG_REQUIREMENTS = [
   ["test.log", /exit_code = 0/],
 ];
 
+// AC3 的唯一凭据是录屏：必须是真 mp4（ftyp/moov/mdat 齐全），时长 >= 8s，字节数 >= 50KB。
+const VIDEO_REQUIREMENTS = [["ac3-play-stay.mp4", 50000, 8]];
+
 function pngSize(file) {
   const buffer = readFileSync(file);
   if (buffer.length < 24 || buffer.toString("ascii", 1, 4) !== "PNG") return null;
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+function mp4Info(file) {
+  const buffer = readFileSync(file);
+  const text = buffer.toString("latin1");
+  if (buffer.length < 1024 || text.slice(4, 8) !== "ftyp") return null;
+  if (!text.includes("moov") || !text.includes("mdat") || !text.includes("avc1")) return null;
+  const at = text.indexOf("mvhd");
+  if (at < 0) return null;
+  const head = at + 4;
+  const version = buffer[head];
+  let timescale;
+  let duration;
+  if (version === 1) {
+    timescale = buffer.readUInt32BE(head + 20);
+    duration = Number(buffer.readBigUInt64BE(head + 24));
+  } else {
+    timescale = buffer.readUInt32BE(head + 12);
+    duration = buffer.readUInt32BE(head + 16);
+  }
+  if (!timescale) return null;
+  return { seconds: Math.round((duration / timescale) * 100) / 100, timescale };
 }
 
 const rows = [];
@@ -75,6 +100,20 @@ if (simDims.size > 1) {
   rows.push("simulator_device = " + [...simDims][0] + "（6 张 AC1/AC2/AC3 截图同尺寸）");
 }
 
+for (const [name, minBytes, minSeconds] of VIDEO_REQUIREMENTS) {
+  const file = join(OUT, name);
+  if (!existsSync(file)) {
+    rows.push("MISSING video=" + name);
+    failed += 1;
+    continue;
+  }
+  const bytes = statSync(file).size;
+  const info = mp4Info(file);
+  const ok = info !== null && bytes >= minBytes && info.seconds >= minSeconds;
+  if (!ok) failed += 1;
+  rows.push((ok ? "OK   " : "FAIL ") + "video=" + name + " bytes=" + bytes + " duration=" + (info ? info.seconds + "s" : "invalid") + " (h264 录屏)");
+}
+
 for (const [name, pattern] of LOG_REQUIREMENTS) {
   const file = join(OUT, name);
   if (!existsSync(file)) {
@@ -99,6 +138,7 @@ const header = [
   "generated_at = " + new Date().toISOString(),
   "png_expected = " + PNG_REQUIREMENTS.length,
   "logs_expected = " + LOG_REQUIREMENTS.length,
+  "videos_expected = " + VIDEO_REQUIREMENTS.length,
   "",
 ].join("\n");
 const text = header + rows.join("\n") + "\n\nresult = " + (failed === 0 ? "PASS" : "FAIL") + "\nfailed = " + failed + "\n";
